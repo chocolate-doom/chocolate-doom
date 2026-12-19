@@ -21,6 +21,7 @@
 
 #include "doomtype.h"
 
+#include "i_system.h"
 #include "z_zone.h"
 
 #include "deh_defs.h"
@@ -53,7 +54,8 @@ static void *DEH_TextStart(deh_context_t *context, char *line)
     int fromlen, tolen;
     int i;
 
-    if (sscanf(line, "Text %i %i", &fromlen, &tolen) != 2)
+    if (sscanf(line, "Text %i %i", &fromlen, &tolen) != 2
+     || fromlen < 0 || tolen < 0)
     {
         DEH_Warning(context, "Parse error on section start");
         return NULL;
@@ -69,8 +71,8 @@ static void *DEH_TextStart(deh_context_t *context, char *line)
         return NULL;
     }
 
-    from_text = malloc(fromlen + 1);
-    to_text = malloc(tolen + 1);
+    from_text = I_Malloc(fromlen + 1);
+    to_text = I_Malloc(tolen + 1);
 
     // read in the "from" text
 

@@ -57,6 +57,7 @@ void I_Error (const char *error, ...) NORETURN PRINTF_ATTR(1, 2);
 void I_Tactile (int on, int off, int total);
 
 void *I_Realloc(void *ptr, size_t size);
+#define I_Malloc(size) I_Realloc(0, size)
 
 boolean I_GetMemoryValue(unsigned int offset, void *value, int size);
 

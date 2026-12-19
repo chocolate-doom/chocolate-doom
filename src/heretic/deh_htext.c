@@ -22,6 +22,7 @@
 #include "doomtype.h"
 #include "dstrings.h"
 
+#include "i_system.h"
 #include "z_zone.h"
 
 #include "deh_defs.h"
@@ -771,13 +772,14 @@ static void *DEH_TextStart(deh_context_t *context, char *line)
     int orig_offset, repl_len;
     int i;
 
-    if (sscanf(line, "Text %i %i", &orig_offset, &repl_len) != 2)
+    if (sscanf(line, "Text %i %i", &orig_offset, &repl_len) != 2
+     || orig_offset < 0 || repl_len < 0)
     {
         DEH_Warning(context, "Parse error on section start");
         return NULL;
     }
 
-    repl_text = malloc(repl_len + 1);
+    repl_text = I_Malloc(repl_len + 1);
 
     // read in the "to" text
 
