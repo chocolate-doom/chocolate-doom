@@ -79,7 +79,12 @@ jobs:
             sdl2_net \
             libpng \
             libsamplerate \
-            fluid-synth
+            fluid-synth \
+            readline
+          # We need to set the path to the Homebrew version of readline
+          # explicitly, because it is a "keg-only" package. This is a
+          # dependency of SDL2_mixer.
+          echo "PKG_CONFIG_PATH=$(brew --prefix readline)/lib/pkgconfig:$PKG_CONFIG_PATH" >> "$GITHUB_ENV"
 
       - name: Install dependencies (MSYS2)
         if: runner.os == 'Windows'
