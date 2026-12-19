@@ -36,11 +36,6 @@ jobs:
             compiler: clang
             shell: bash
 
-          - name: macOS x86 Clang
-            os: macos-15-intel
-            compiler: clang
-            shell: bash
-
           - name: MSYS2 UCRT64
             os: windows-latest
             compiler: gcc
