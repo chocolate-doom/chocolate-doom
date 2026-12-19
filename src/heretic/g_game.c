@@ -1985,13 +1985,11 @@ void G_RecordDemo(skill_t skill, int numplayers, int episode, int map,
 
     lowres_turn = !longtics;
 
-    //!
-    // @category demo
-    //
-    // Smooth out low resolution turning when recording a demo.
-    //
-
-    shortticfix = M_ParmExists("-shortticfix");
+    // Heretic has a bug when recording demos, where turning stutters when
+    // turning to the left. We enable this by default as it's not a behavior
+    // anyone is likely to possibly want; however, -strictdemos can be used to
+    // disable the fix.
+    shortticfix = D_NonVanillaRecord(lowres_turn, "smooth turning fix");
 
     G_InitNew(skill, episode, map);
     usergame = false;
