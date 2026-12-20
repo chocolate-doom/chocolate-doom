@@ -2,18 +2,16 @@ name: Continuous Integration
 
 on:
   push:
-    branches:
-      - "master"
     tags:
       - "*"
     paths-ignore:
       - "**.md"
   pull_request:
-    branches:
-      - "master"
     paths-ignore:
       - "**.md"
   workflow_dispatch:
+  schedule:  # Nightly build
+    - cron: "0 3 * * *"
 
 jobs:
   build:
