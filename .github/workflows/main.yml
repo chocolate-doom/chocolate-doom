@@ -36,11 +36,6 @@ jobs:
             compiler: clang
             shell: bash
 
-          - name: macOS x86 Clang
-            os: macos-15-intel
-            compiler: clang
-            shell: bash
-
           - name: MSYS2 UCRT64
             os: windows-latest
             compiler: gcc
@@ -79,7 +74,12 @@ jobs:
             sdl2_net \
             libpng \
             libsamplerate \
-            fluid-synth
+            fluid-synth \
+            readline
+          # We need to set the path to the Homebrew version of readline
+          # explicitly, because it is a "keg-only" package. This is a
+          # dependency of SDL2_mixer.
+          echo "PKG_CONFIG_PATH=$(brew --prefix readline)/lib/pkgconfig:$PKG_CONFIG_PATH" >> "$GITHUB_ENV"
 
       - name: Install dependencies (MSYS2)
         if: runner.os == 'Windows'
@@ -90,6 +90,7 @@ jobs:
           path-type: inherit
           install: >-
             autotools
+            unzip
             zip
             ${{ matrix.config.msys-env }}-python-pip
             ${{ matrix.config.msys-env }}-gcc
